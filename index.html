@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess the Number</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Guess the number</h1>
+    <p class="sub">I’m thinking of a number between 1 and 100. Find it in as few tries as you can.</p>
+
+    <p id="hint" class="hint" aria-live="polite">Make your first guess.</p>
+    <p id="range" class="range">Secret is between 1 and 100</p>
+
+    <div id="track" class="track"><div id="zone" class="zone"></div></div>
+    <div class="scale"><span>1</span><span>50</span><span>100</span></div>
+
+    <div class="row">
+      <input id="guess" type="number" inputmode="numeric" min="1" max="100" placeholder="Your guess" aria-label="Your guess">
+      <button id="go">Guess</button>
+    </div>
+    <p id="err" class="err" aria-live="polite"></p>
+
+    <div class="stats">
+      <div class="stat"><b id="tries">0</b><span>Attempts</span></div>
+      <div class="stat"><b id="best">–</b><span>Best score</span></div>
+    </div>
+    <ul id="chips" class="chips" aria-label="Your guesses"></ul>
+
+    <button id="again" class="ghost">New game</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

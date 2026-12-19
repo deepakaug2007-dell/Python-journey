@@ -1,0 +1,69 @@
+:root{
+  --bg:#e8eef6; --card:#ffffff; --ink:#0f1b33; --muted:#5a6783; --line:#cfd8e6;
+  --zone:#f2a900; --up:#e4572e; --down:#2f6fe4; --win:#1f9d6b;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c1426; --card:#142038; --ink:#eaf0fb; --muted:#93a1bd; --line:#27365a;
+    --zone:#f5b82e; --up:#ff7a55; --down:#6b9cff; --win:#3ccf94;
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+  font-family:"DM Sans",system-ui,sans-serif;
+  display:flex; justify-content:center; align-items:flex-start; padding:24px 16px;
+}
+main{
+  width:100%; max-width:460px; background:var(--card); border:1px solid var(--line);
+  border-radius:20px; padding:28px 24px; box-shadow:0 10px 30px rgba(15,27,51,.08);
+}
+h1{
+  font-family:"Bricolage Grotesque",system-ui,sans-serif; font-weight:800;
+  font-size:2.1rem; line-height:1.1; margin:0 0 6px; letter-spacing:-.02em;
+}
+.sub{margin:0 0 24px; color:var(--muted); line-height:1.5}
+
+.hint{
+  font-family:"Bricolage Grotesque",system-ui,sans-serif; font-weight:600;
+  font-size:1.5rem; min-height:2.2rem; margin:0 0 4px;
+}
+.hint.up{color:var(--up)} .hint.down{color:var(--down)} .hint.win{color:var(--win)}
+.range{color:var(--muted); margin:0 0 14px; font-size:.95rem}
+
+/* Number line: the highlighted zone shows where the secret can still be */
+.track{position:relative; height:18px; background:var(--line); border-radius:9px; overflow:hidden; margin-bottom:6px}
+.zone{position:absolute; top:0; bottom:0; left:0; width:100%; background:var(--zone); border-radius:9px; transition:left .35s ease,width .35s ease}
+.track.won .zone{background:var(--win)}
+.tick{position:absolute; top:0; bottom:0; width:3px; background:var(--ink); opacity:.75; transform:translateX(-1px)}
+.scale{display:flex; justify-content:space-between; font-size:.8rem; color:var(--muted); margin-bottom:22px}
+
+.row{display:flex; gap:10px}
+input{
+  flex:1; min-width:0; font:inherit; font-size:1.3rem; font-weight:700;
+  padding:12px 14px; border-radius:12px; border:2px solid var(--line);
+  background:transparent; color:var(--ink);
+}
+input:focus-visible,button:focus-visible{outline:3px solid var(--down); outline-offset:2px}
+button{
+  font:inherit; font-weight:700; border:0; border-radius:12px; padding:12px 20px;
+  cursor:pointer; background:var(--ink); color:var(--card);
+}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5; cursor:not-allowed}
+button.ghost{background:transparent; color:var(--ink); border:2px solid var(--line)}
+.err{color:var(--up); min-height:1.3rem; margin:8px 0 0; font-size:.9rem}
+
+.stats{display:flex; gap:24px; margin:14px 0}
+.stat b{display:block; font-family:"Bricolage Grotesque",system-ui,sans-serif; font-size:1.6rem}
+.stat span{color:var(--muted); font-size:.85rem}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding:0; list-style:none; min-height:2rem}
+.chips li{padding:4px 10px; border-radius:999px; font-weight:700; font-size:.9rem; border:1.5px solid var(--line)}
+.chips li.hi{border-color:var(--up); color:var(--up)}
+.chips li.lo{border-color:var(--down); color:var(--down)}
+.chips li.ok{border-color:var(--win); color:var(--win)}
+
+@media (prefers-reduced-motion:reduce){.zone{transition:none}}
