@@ -5,7 +5,7 @@
 
    Apne backend ka address yahan likhiye:
 ===================================================== */
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://python-journey-1-147e.onrender.com";
 
 /*  Backend se ye 2 endpoints chahiye:
 
